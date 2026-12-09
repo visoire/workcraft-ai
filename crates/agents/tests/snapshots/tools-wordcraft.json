@@ -4,16 +4,20 @@
   "server_info": {
     "name": "wordcraft",
     "title": "WordCraft",
-    "version": "0.16.0",
+    "version": "0.21.0",
     "websiteUrl": "https://getartcraft.com/apps/wordcraft"
   },
   "capabilities": {
-    "resources": {},
-    "tools": {}
+    "resources": {
+      "listChanged": false
+    },
+    "tools": {
+      "listChanged": false
+    }
   },
-  "tool_count": 17,
-  "annotated_count": 17,
-  "schema_bytes": 8708,
+  "tool_count": 19,
+  "annotated_count": 19,
+  "schema_bytes": 11222,
   "tools": [
     {
       "name": "list_commands",
@@ -41,6 +45,23 @@
         "openWorldHint": false,
         "readOnlyHint": false,
         "title": "Run a command"
+      }
+    },
+    {
+      "name": "insert_table",
+      "required": [
+        "values"
+      ],
+      "properties": [
+        "doc",
+        "header",
+        "style",
+        "values"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Insert filled table"
       }
     },
     {
@@ -206,8 +227,12 @@
         "y"
       ],
       "properties": [
+        "alt",
+        "button",
         "cmd",
+        "command",
         "count",
+        "ctrl",
         "shift",
         "x",
         "y"
@@ -226,6 +251,8 @@
       "properties": [
         "alt",
         "cmd",
+        "command",
+        "ctrl",
         "key",
         "shift"
       ],
@@ -243,6 +270,16 @@
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Inspect UI"
+      }
+    },
+    {
+      "name": "agent_folders",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Agent folders"
       }
     }
   ]

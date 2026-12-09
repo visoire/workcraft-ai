@@ -62,7 +62,7 @@ crates/cli       workcraft-cli: chat, serve, mcp (+ setup, clients, snippet: ide
 crates/app       workcraft: egui app (theme, view_*, widgets, assets, providers presets)
 ```
 
-Every action is a command id; the MCP tool name is the id with `.` replaced by `_`. The 17 Craft skills are bundled from
+Every action is a command id; the MCP tool name is the id with `.` replaced by `_`. The 19 Craft skills are bundled from
 `crates/agents/skills/`.
 
 ### The AI core (docs/AI.md)

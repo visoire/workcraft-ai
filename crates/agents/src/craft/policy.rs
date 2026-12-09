@@ -26,6 +26,8 @@ const CRAFT_ANYTHING_DEFAULT_SET: &[&str] = &[
     "core_unknown_add",
     "core_unknown_edit",
     "core_unknown_verify",
+    // Craft Anything 0.7.0
+    "core_evidence_groups_list",
     "core_person_ask",
     "core_action_approve",
     "assets_image_generate",
@@ -195,6 +197,15 @@ fn classify_command_id(cmd_id: &str) -> ApprovalLevel {
         || lower.ends_with(".eval")
         || lower == "file.send_to_slicer"
         || lower == "file.open_in_easyprint"
+        // MailCraft: a message that leaves the computer cannot be taken back
+        || lower == "compose.send"
+        || lower == "compose.sendlater"
+        || lower == "mail.sendagain"
+        || lower == "mail.resend"
+        // SolidCraft 0.59: plug-ins run their own code
+        || lower == "plugin.install"
+        || lower == "plugin.run"
+        || lower == "plugin.screen_run"
         || lower == "lisp"
         || lower.starts_with("js.")
         || lower.starts_with("sign.")
@@ -248,7 +259,9 @@ fn classify_command_id(cmd_id: &str) -> ApprovalLevel {
 /// Extract command IDs invoked inside generic runner / batch tools (`T3.4`).
 fn extract_generic_command_ids(subtool: &str, args: &Value) -> Option<Vec<String>> {
     match subtool {
-        "command_run" | "execute" | "execute_command" | "run_command" => {
+        // `call_command`: SolidCraft 0.59's runner (`{id, params}`); `anicraft_run`: AniCraft 0.3 (`{command, params}`)
+        "command_run" | "execute" | "execute_command" | "run_command" | "call_command"
+        | "anicraft_run" => {
             let id = args
                 .get("id")
                 .or_else(|| args.get("command"))
@@ -260,7 +273,7 @@ fn extract_generic_command_ids(subtool: &str, args: &Value) -> Option<Vec<String
             let name = args.get("name").and_then(Value::as_str)?;
             Some(vec![name.to_string()])
         }
-        "command_batch" | "batch" => {
+        "command_batch" | "batch" | "anicraft_run_script" => {
             let arr = args
                 .get("steps")
                 .or_else(|| args.get("commands"))
@@ -355,6 +368,11 @@ pub fn classify_tool_call(full_name: &str, args: &Value, spec: Option<&ToolSpec>
             reason: format!(
                 "'{full_name}' performs an irreversible, security-sensitive, or physical print operation."
             ),
+        };
+    }
+    if srv == "mailcraft" && subtool == "send_message" {
+        return ApprovalLevel::Gated {
+            reason: format!("'{full_name}' sends an email, which cannot be taken back."),
         };
     }
     if srv == "craft-anything"
@@ -474,6 +492,72 @@ mod tests {
             classify_tool_call(
                 "solidcraft__batch",
                 &json!({"commands": [{"command": "engine.commands"}, {"command": "file.open_in_easyprint"}]}),
+                None
+            ),
+            ApprovalLevel::Gated { .. }
+        ));
+        // SolidCraft 0.59 runs every command through `call_command {id, params}`
+        assert!(matches!(
+            classify_tool_call(
+                "solidcraft__call_command",
+                &json!({"id": "solid.extrude"}),
+                None
+            ),
+            ApprovalLevel::AskInManual { .. }
+        ));
+        for id in ["file.send_to_slicer", "plugin.run", "plugin.install"] {
+            assert!(
+                matches!(
+                    classify_tool_call("solidcraft__call_command", &json!({"id": id}), None),
+                    ApprovalLevel::Gated { .. }
+                ),
+                "{id}"
+            );
+        }
+        assert!(matches!(
+            classify_tool_call(
+                "solidcraft__batch",
+                &json!({"commands": [{"id": "file.new"}, {"id": "plugin.run"}]}),
+                None
+            ),
+            ApprovalLevel::Gated { .. }
+        ));
+    }
+
+    #[test]
+    fn mail_that_leaves_the_computer_is_gated_and_anicraft_commands_are_classified() {
+        assert!(matches!(
+            classify_tool_call("mailcraft__send_message", &json!({"to": ["a@b.c"]}), None),
+            ApprovalLevel::Gated { .. }
+        ));
+        assert!(matches!(
+            classify_tool_call(
+                "mailcraft__execute",
+                &json!({"command": "compose.send"}),
+                None
+            ),
+            ApprovalLevel::Gated { .. }
+        ));
+        assert_eq!(
+            classify_tool_call(
+                "mailcraft__execute",
+                &json!({"command": "folder.list"}),
+                None
+            ),
+            ApprovalLevel::Free
+        );
+        assert!(matches!(
+            classify_tool_call(
+                "anicraft__anicraft_run",
+                &json!({"command": "draw.rect"}),
+                None
+            ),
+            ApprovalLevel::AskInManual { .. }
+        ));
+        assert!(matches!(
+            classify_tool_call(
+                "anicraft__anicraft_run_script",
+                &json!({"steps": [{"command": "file.new"}, {"command": "mail.resend"}]}),
                 None
             ),
             ApprovalLevel::Gated { .. }

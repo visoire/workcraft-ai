@@ -1,4 +1,4 @@
-//! Static `AppSpec` registry for all 17 ArtCraft applications.
+//! Static `AppSpec` registry for all 19 Craft applications.
 
 use std::time::Duration;
 
@@ -61,6 +61,8 @@ pub enum RootsPolicy {
     AllowPath,
     /// `--clean-room --inbox <DIR>` (`craft-anything`).
     CleanRoomInbox,
+    /// `--files <DIR>`: files only inside that folder (`mailcraft`).
+    FilesDir,
 }
 
 /// How `<app>-cli mcp` attaches to a live `<app> --control <port>` window.
@@ -81,6 +83,10 @@ pub enum LiveBridgeKind {
     BridgeHostPortTokenFile,
     /// `mcp --attach <port>`
     AttachBarePort,
+    /// `mcp` plus the roots: the CLI finds the open window by itself and ignores an address (`wordcraft` 0.21).
+    FindsWindowWithRoots,
+    /// `mcp --bridge <port>` plus the roots, which the CLI requires in every mode (`anicraft` 0.3).
+    BridgeBarePortWithRoots,
 }
 
 /// How the desktop window and CLI authenticate over the loopback control socket (T1.6).
@@ -198,8 +204,8 @@ impl AppSpec {
 /// On at startup unless the user turns them off: the document suite.
 pub const ON_BY_DEFAULT: [&str; 4] = ["wordcraft", "gridcraft", "deckcraft", "pdfcraft"];
 
-/// All 17 ArtCraft applications (the 16 lineup apps plus SolidCraft).
-pub static SPECS: [AppSpec; 17] = [
+/// All 19 Craft applications (the 16 lineup apps, SolidCraft, AniCraft and MailCraft).
+pub static SPECS: [AppSpec; 19] = [
     AppSpec {
         id: "wordcraft",
         name: "WordCraft",
@@ -215,7 +221,8 @@ pub static SPECS: [AppSpec; 17] = [
         headless_extra_args: &[],
         roots: RootsPolicy::SingleAutomation,
         port: Some(7981),
-        live_bridge: LiveBridgeKind::ConnectHostPort,
+        // 0.21: `--connect` is deprecated and ignored; `mcp` with both roots finds the open window itself.
+        live_bridge: LiveBridgeKind::FindsWindowWithRoots,
         auth: LiveAuth::ControlKeyFile,
         lean_tools: &[
             "new_document",
@@ -522,8 +529,8 @@ pub static SPECS: [AppSpec; 17] = [
             "render_preview",
             "draw_shape",
             "draw_path",
-            "set_paint",
-            "add_text",
+            // set_paint and add_text left the lean set with 0.25.3, whose longer schemas put it over the 5,000-token
+            // cap; paint.setFill, stroke.set and the text commands do the same through command_run.
             "export",
             "command_list",
             "command_run",
@@ -950,8 +957,8 @@ pub static SPECS: [AppSpec; 17] = [
         live_bridge: LiveBridgeKind::AttachBarePort,
         auth: LiveAuth::None,
         lean_tools: &[
-            "create_node",
-            "set_properties",
+            // create_node and set_properties left the lean set with 0.20.0 (2,650 tokens of schema between them, over
+            // the 5,000-token cap); the commands node.create and node.set do the same through run_command and batch.
             "inspect_document",
             "export",
             "open_file",
@@ -1146,28 +1153,23 @@ pub static SPECS: [AppSpec; 17] = [
         port: Some(7992),
         live_bridge: LiveBridgeKind::ConnectHostPort,
         auth: LiveAuth::None,
+        // SolidCraft 0.59 serves eight tools: every file, modelling and export action is a command id run with
+        // `call_command` (found with `find_commands`): file.new, doc.open, file.save, file.save_as, file.export.
         lean_tools: &[
-            "new_design",
-            "open",
-            "save",
+            "find_commands",
+            "call_command",
+            "batch",
             "inspect_design",
             "measure",
             "body_topology",
-            "set_parameter",
-            "export",
-            "screenshot",
-            "execute",
-            "batch",
-            "list_commands",
             // The modelling guides built into the app (the server's own instructions point here first).
             "skill_reference",
-            "undo",
-            // Bridged only: a request the app reports as still running (see docs/mcp.md).
+            // A request the app reports as still running (see docs/mcp.md).
             "pending",
         ],
-        live_only_tools: &["pending"],
+        live_only_tools: &[],
         default_timeout_secs: 300,
-        tool_timeouts: &[("export", 600), ("execute", 600)],
+        tool_timeouts: &[("call_command", 600), ("batch", 600)],
         // `open` reads .sc (and the earlier .solidcraft), STEP, and STL/3MF as mesh bodies. `export` writes
         // step, 3mf, 3mf-tagged, stl, stla, obj and urdf. A 2D DXF of a view is the command `file.export_view_dxf`.
         reads_formats: &["sc", "solidcraft", "step", "stp", "stl", "3mf"],
@@ -1176,14 +1178,35 @@ pub static SPECS: [AppSpec; 17] = [
         skill: "solidcraft",
         specialist: "three-d",
         verbs: VerbMap {
-            open: VerbTarget::Tool("open"),
-            new: VerbTarget::Tool("new_design"),
-            save: VerbTarget::Tool("save"),
+            open: VerbTarget::Command {
+                runner: "call_command",
+                id_field: "id",
+                cmd_id: "doc.open",
+                params_field: "params",
+            },
+            new: VerbTarget::Command {
+                runner: "call_command",
+                id_field: "id",
+                cmd_id: "file.new",
+                params_field: "params",
+            },
+            save: VerbTarget::Command {
+                runner: "call_command",
+                id_field: "id",
+                cmd_id: "file.save",
+                params_field: "params",
+            },
             inspect: VerbTarget::Tool("inspect_design"),
-            render: VerbTarget::Tool("screenshot"),
-            export: VerbTarget::Tool("export"),
-            commands: "list_commands",
-            run: "execute",
+            // No headless picture since 0.59 (render.start is a ray-traced render of the open window)
+            render: VerbTarget::None,
+            export: VerbTarget::Command {
+                runner: "call_command",
+                id_field: "id",
+                cmd_id: "file.export",
+                params_field: "params",
+            },
+            commands: "find_commands",
+            run: "call_command",
             batch: "batch",
         },
     },
@@ -1231,6 +1254,136 @@ pub static SPECS: [AppSpec; 17] = [
         skill: "craft-anything",
         specialist: "explorer",
         verbs: VerbMap::NONE,
+    },
+    // Added with AniCraft 0.3.0 (ArtCraft Launcher, `Program Files\ArtCraft\AniCraft`). Its `mcp` refuses to start
+    // without both automation roots, also with `--bridge`; `anicraft --control <port>` listens on 9878 by default and
+    // the CLI reads the run's token from `control.json` in the AniCraft settings folder itself.
+    AppSpec {
+        id: "anicraft",
+        name: "AniCraft",
+        kind: "2D animation",
+        tier: Tier::C,
+        always_on_default: false,
+        off_by_default: false,
+        install_dirs: &["AniCraft", "ArtCraft/AniCraft"],
+        cli: "anicraft-cli",
+        gui: "anicraft",
+        env_override: "ANICRAFT_CLI",
+        aliases: &["ani", "animation", "lottie"],
+        // 0.3.0 has no `--headless`: `mcp` with both roots is always headless. A later AniCraft adds the launcher's
+        // AI agents route, where a plain `mcp` acts on the window; add `--headless` here when that version ships.
+        headless_extra_args: &[],
+        roots: RootsPolicy::RepeatableAutomation,
+        port: Some(9878),
+        live_bridge: LiveBridgeKind::BridgeBarePortWithRoots,
+        auth: LiveAuth::None,
+        lean_tools: &[
+            "anicraft_document",
+            "anicraft_commands",
+            "anicraft_run",
+            "anicraft_run_script",
+            "anicraft_render",
+        ],
+        live_only_tools: &[],
+        default_timeout_secs: 300,
+        tool_timeouts: &[("anicraft_run", 900), ("anicraft_run_script", 900)],
+        // file.open reads .anicraft; file.import brings SVG, PNG, JPG and sounds onto the stage.
+        reads_formats: &["anicraft", "svg", "png", "jpg", "wav", "ogg", "mp3"],
+        writes_formats: &[
+            "anicraft", "png", "svg", "mp4", "webm", "gif", "apng", "webp", "json", "html",
+        ],
+        icon: "icons/anicraft.png",
+        skill: "anicraft",
+        specialist: "video",
+        verbs: VerbMap {
+            open: VerbTarget::Command {
+                runner: "anicraft_run",
+                id_field: "command",
+                cmd_id: "file.open",
+                params_field: "params",
+            },
+            new: VerbTarget::Command {
+                runner: "anicraft_run",
+                id_field: "command",
+                cmd_id: "file.new",
+                params_field: "params",
+            },
+            save: VerbTarget::Command {
+                runner: "anicraft_run",
+                id_field: "command",
+                cmd_id: "file.save",
+                params_field: "params",
+            },
+            inspect: VerbTarget::Tool("anicraft_document"),
+            render: VerbTarget::Tool("anicraft_render"),
+            export: VerbTarget::Command {
+                runner: "anicraft_run",
+                id_field: "command",
+                cmd_id: "file.export_png",
+                params_field: "params",
+            },
+            commands: "anicraft_commands",
+            run: "anicraft_run",
+            batch: "anicraft_run_script",
+        },
+    },
+    // Added with MailCraft 0.17.0 (listed in the ArtCraft Launcher). Headless it starts with an empty mailbox in memory
+    // and reads files only inside `--files DIR`. WorkCraft never passes `--allow`, so opening or saving a mailbox file,
+    // sending, deleting permanently, accounts and options are refused headless and asked about in the window when
+    // bridged (`mailcraft --control <port>`, `mcp --connect 127.0.0.1:<port>`).
+    AppSpec {
+        id: "mailcraft",
+        name: "MailCraft",
+        kind: "Mail and calendar",
+        tier: Tier::C,
+        always_on_default: false,
+        off_by_default: false,
+        install_dirs: &["MailCraft", "ArtCraft/MailCraft"],
+        cli: "mailcraft-cli",
+        gui: "mailcraft",
+        env_override: "MAILCRAFT_CLI",
+        aliases: &["mail", "email", "calendar"],
+        headless_extra_args: &[],
+        roots: RootsPolicy::FilesDir,
+        port: Some(7993),
+        live_bridge: LiveBridgeKind::ConnectHostPort,
+        auth: LiveAuth::None,
+        lean_tools: &[
+            "status",
+            "open_mailbox",
+            "save_mailbox",
+            "import_file",
+            "inspect_mailbox",
+            "list_folders",
+            "list_messages",
+            "read_message",
+            "send_message",
+            "list_events",
+            "list_contacts",
+            "list_tasks",
+            "list_commands",
+            "execute",
+            "batch",
+        ],
+        live_only_tools: &["screenshot", "click", "key", "ui_inspect"],
+        default_timeout_secs: 300,
+        tool_timeouts: &[],
+        reads_formats: &["mailcraft", "eml", "mbox", "ics", "vcf"],
+        writes_formats: &["mailcraft"],
+        icon: "icons/mailcraft.png",
+        skill: "mailcraft",
+        specialist: "document",
+        verbs: VerbMap {
+            open: VerbTarget::Tool("open_mailbox"),
+            new: VerbTarget::Tool("open_mailbox"),
+            save: VerbTarget::Tool("save_mailbox"),
+            inspect: VerbTarget::Tool("inspect_mailbox"),
+            render: VerbTarget::None,
+            export: VerbTarget::None,
+            commands: "list_commands",
+            run: "execute",
+            batch: "batch",
+        },
     },
 ];
 

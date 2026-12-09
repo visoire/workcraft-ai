@@ -193,9 +193,10 @@ pub fn live_port_for(id: &str, name: &str) -> Option<u16> {
     }
 }
 
-/// Live MCP CLI arguments for connecting `<id>-cli` to a running desktop window on `port`.
+/// Live MCP CLI arguments for connecting `<id>-cli` to a running desktop window on `port`. `roots` is used by
+/// the CLIs that need their sandbox folders in live mode too (WordCraft 0.21, AniCraft 0.3).
 #[must_use]
-pub fn live_mcp_args(id: &str, port: u16) -> Vec<String> {
+pub fn live_mcp_args(id: &str, port: u16, roots: &RootsContext) -> Vec<String> {
     let Some(spec) = find_spec(id) else {
         return vec![
             "mcp".into(),
@@ -241,6 +242,16 @@ pub fn live_mcp_args(id: &str, port: u16) -> Vec<String> {
         LiveBridgeKind::AttachBarePort => {
             vec!["mcp".into(), "--attach".into(), port.to_string()]
         }
+        LiveBridgeKind::FindsWindowWithRoots => {
+            let mut a = vec!["mcp".to_string()];
+            a.extend(root_args(spec, roots));
+            a
+        }
+        LiveBridgeKind::BridgeBarePortWithRoots => {
+            let mut a = vec!["mcp".to_string(), "--bridge".into(), port.to_string()];
+            a.extend(root_args(spec, roots));
+            a
+        }
     }
 }
 
@@ -272,7 +283,13 @@ pub fn headless_mcp_args(spec: &AppSpec, roots: &RootsContext) -> Vec<String> {
 
     let mut a = vec!["mcp".to_string()];
     a.extend(spec.headless_extra_args.iter().map(|s| (*s).to_string()));
+    a.extend(root_args(spec, roots));
+    a
+}
 
+/// The sandbox flags of `spec` for the workspace and user-added folders of `roots` (none without a workspace).
+fn root_args(spec: &AppSpec, roots: &RootsContext) -> Vec<String> {
+    let mut a = Vec::new();
     let Some(ws) = &roots.workspace else {
         return a;
     };
@@ -281,6 +298,10 @@ pub fn headless_mcp_args(spec: &AppSpec, roots: &RootsContext) -> Vec<String> {
 
     match spec.roots {
         RootsPolicy::None | RootsPolicy::CleanRoomInbox => {}
+        RootsPolicy::FilesDir => {
+            a.push("--files".into());
+            a.push(ws_str);
+        }
         RootsPolicy::SingleAutomation => {
             a.push("--automation-read-root".into());
             a.push(ws_str.clone());
@@ -330,7 +351,7 @@ pub fn server_for(found: &Found, mode: CraftMode, roots: &RootsContext) -> Serve
             if let LiveAuth::MandatoryEnvHex64 { env_var } = sp.auth {
                 env.insert(env_var.to_string(), filmcraft_token_for(port));
             }
-            live_mcp_args(found.id, port)
+            live_mcp_args(found.id, port, roots)
         }
         (_, _, Some(sp)) => headless_mcp_args(sp, roots),
         _ => vec!["mcp".to_string()],

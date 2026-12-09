@@ -55,11 +55,11 @@ fn main() {
              BEGIN\n\
                VALUE \"CompanyName\", \"WorkCraft\"\n\
                VALUE \"FileDescription\", \"WorkCraft Desktop Assistant\"\n\
-               VALUE \"FileVersion\", \"0.1.0-alpha.9\"\n\
+               VALUE \"FileVersion\", \"0.1.0-alpha.10\"\n\
                VALUE \"InternalName\", \"workcraft\"\n\
                VALUE \"OriginalFilename\", \"WorkCraft.exe\"\n\
                VALUE \"ProductName\", \"WorkCraft\"\n\
-               VALUE \"ProductVersion\", \"0.1.0-alpha.9\"\n\
+               VALUE \"ProductVersion\", \"0.1.0-alpha.10\"\n\
              END\n\
            END\n\
            BLOCK \"VarFileInfo\"\n\

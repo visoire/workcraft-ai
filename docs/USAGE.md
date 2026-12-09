@@ -6,7 +6,7 @@ The chat and agent control surface of the Craft suite, in Rust. Talk to a model,
 apps through MCP or their control channels, or give a goal to a team of agents. One engine, three ways in:
 a desktop app (egui), a headless CLI, and an MCP server plus control channel so other agents can drive it.
 
-Version `0.1.0-alpha.9`. This is **desktop only**: it is not a web app. It is an alpha.
+Version `0.1.0-alpha.10`. This is **desktop only**: it is not a web app. It is an alpha.
 
 ## The three WorkCraft projects
 
@@ -69,15 +69,16 @@ Data lives in `~/workcraft/chat` (override with `WORKCRAFT_CHAT_HOME`; chats fro
   Anthropic rules (reasoning, caching, token parameters); tokens, cache hits and cost after every reply; a tool router that sends only the
   tools the chat needs (36,480 to 6,578 prompt tokens for a greeting); history fitted to the context window; Ollama always told its window.
   `workcraft-cli mcp setup` adds WorkCraft to Claude Code, Cursor, Windsurf, OpenCode and other IDEs. See [docs/AI.md](AI.md).
-- **17 Craft apps.** PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, EffectCraft, DesignCraft, FigCraft,
-  TextureCraft, MaterialCraft, WordCraft, SoundCraft, DeckCraft, CADCraft, GridCraft, Craft Anything and SolidCraft are
+- **19 Craft apps.** PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, EffectCraft, DesignCraft, FigCraft,
+  TextureCraft, MaterialCraft, WordCraft, SoundCraft, DeckCraft, CADCraft, GridCraft, Craft Anything, SolidCraft, AniCraft
+  and MailCraft are
   found on the computer (also under `Program Files\ArtCraft\`) and connected as MCP servers on demand, headless by
   default and live in the app window on request. Pictures they return (renders, previews, screenshots) are saved,
   shown on the tool card and sent to vision models. Paid, code-running and deleting tools always ask. Uniform
   `craft_*` verbs and `craft_handoff` move work between apps. Details, ports and tests:
   [docs/CRAFT-APPS.md](CRAFT-APPS.md).
-- **Skills.** agentskills.io format. The 17 bundled Craft skills (the 13 `artcraft-skills` plus TextureCraft,
-  MaterialCraft, SolidCraft and Craft Anything); the prompt carries a one-line
+- **Skills.** agentskills.io format. The 19 bundled Craft skills (the 13 `artcraft-skills` plus TextureCraft,
+  MaterialCraft, SolidCraft, Craft Anything, AniCraft and MailCraft); the prompt carries a one-line
   index and the model reads a skill with `read_skill` when it needs it.
 - **Desktop window.** Light, dark or system theme (Inter, neutral grays, the WorkCraft blue for primary
   actions). Chats grouped by date with search; a model picker grouped by provider (Local / API) with
@@ -120,7 +121,7 @@ Verified on Windows 11 (`cargo fmt --check`, `cargo clippy --workspace --all-tar
 - Unit and integration tests for every crate, including the scripted-model engine tests (tools, approval,
   branching, cancel, loop guard, team order, retry, hand-off, plan approval, gated tools, writer leases, vision) and an
   MCP round trip of WorkCraft's own client against the real `workcraft-cli mcp` binary over stdio.
-- **All 17 installed Craft apps, headless:** every `<app>-cli mcp` server starts and matches its recorded tool snapshot,
+- **All 19 installed Craft apps, headless:** every `<app>-cli mcp` server starts and matches its recorded tool snapshot,
   and one workflow per app passes against the real app (`apps_headless`). **Four live windows** (PhotoCraft,
   VectorCraft, FilmCraft, SolidCraft) were started with `--control`, bridged, read, written and screenshotted (`apps_live`).
   Craft Anything was only used read-only in `--clean-room`; no paid tool was called.
@@ -129,7 +130,7 @@ Verified on Windows 11 (`cargo fmt --check`, `cargo clippy --workspace --all-tar
 - Live, against a local Ollama: single mode with a tool call (`qwen3.5:4b`), and a team run with parallel
   specialists, review and a written file (`qwen2.5:7b`, 49 s).
 - The desktop window, started with `--control` and driven through the channel while it rendered the chat.
-- The 17 bundled Craft skills parse.
+- The 19 bundled Craft skills parse.
 
 Not verified:
 
@@ -154,7 +155,7 @@ UI test hook: `WORKCRAFT_UI_OPEN` opens one screen at start so the window can be
 `chat:<session>`, `attach:<path>|<path>`.
 
 The app bundles Inter (SIL Open Font License 1.1, from Open WebUI's static fonts) and 64 px copies of the
-17 Craft app icons in `crates/app/assets/`.
+19 Craft app icons in `crates/app/assets/`.
 
 Live Craft tests (opt in, they start real apps; see [docs/CRAFT-APPS.md](CRAFT-APPS.md)):
 `cargo test -p workcraft-agents --test apps_headless -- --include-ignored` and `--test apps_live`.

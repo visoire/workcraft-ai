@@ -1460,7 +1460,7 @@ impl CommandBus for Engine {
             cmd(
                 "craft.list",
                 "Craft apps",
-                "All 17 ArtCraft apps with installed status, version, mode, port, tool count, and health.",
+                "All 19 Craft apps with installed status, version, mode, port, tool count, and health.",
                 json!({}),
                 &[],
             ),

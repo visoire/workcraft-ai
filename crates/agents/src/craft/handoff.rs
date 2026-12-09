@@ -90,8 +90,8 @@ fn receiving_call(to: &AppSpec, staged_path: &Path, workspace: &Path, ext: &str)
             "arguments": { "path": display_path }
         }),
         ("solidcraft", _) => json!({
-            "tool": "solidcraft__open",
-            "arguments": { "path": display_path }
+            "tool": "solidcraft__call_command",
+            "arguments": { "id": "doc.open", "params": { "path": display_path } }
         }),
         ("cadcraft", _) => json!({
             "tool": "cadcraft__open",

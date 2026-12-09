@@ -1,0 +1,82 @@
+{
+  "app": "anicraft",
+  "label": "AniCraft",
+  "server_info": {
+    "name": "anicraft",
+    "title": "AniCraft",
+    "version": "0.3.0"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tool_count": 5,
+  "annotated_count": 5,
+  "schema_bytes": 2473,
+  "tools": [
+    {
+      "name": "anicraft_commands",
+      "required": [],
+      "properties": [
+        "filter"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "anicraft_run",
+      "required": [
+        "command"
+      ],
+      "properties": [
+        "command",
+        "params"
+      ],
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "anicraft_run_script",
+      "required": [
+        "steps"
+      ],
+      "properties": [
+        "steps"
+      ],
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "anicraft_document",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "anicraft_render",
+      "required": [],
+      "properties": [
+        "frame",
+        "scale"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    }
+  ]
+}

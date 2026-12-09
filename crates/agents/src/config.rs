@@ -377,22 +377,34 @@ pub fn craft_team() -> TeamConfig {
     let mut video = agent(
         "video",
         "Video and audio specialist",
-        "Timeline editing, motion graphics/VFX compositing, and multitrack audio: FilmCraft, EffectCraft, SoundCraft.",
-        "You cut timelines, build motion compositions, and mix audio through FilmCraft, EffectCraft, and SoundCraft. Inspect project state before editing, verify frame renders or loudness metrics, and export final media into the workspace.",
+        "Timeline editing, motion graphics/VFX compositing, 2D animation and multitrack audio: FilmCraft, EffectCraft, AniCraft, SoundCraft.",
+        "You cut timelines, build motion compositions, animate 2D scenes, and mix audio through FilmCraft, EffectCraft, AniCraft, and SoundCraft. Inspect project state before editing, verify frame renders or loudness metrics, and export final media into the workspace.",
         &[],
-        &["filmcraft", "effectcraft", "soundcraft"],
+        &["filmcraft", "effectcraft", "anicraft", "soundcraft"],
     );
-    video.tools = specialist_tools(&["filmcraft", "effectcraft", "soundcraft"]);
+    video.tools = specialist_tools(&["filmcraft", "effectcraft", "anicraft", "soundcraft"]);
 
     let mut document = agent(
         "document",
         "Document specialist",
-        "Word documents, spreadsheets, presentations, and PDFs: WordCraft, GridCraft, DeckCraft, PdfCraft.",
-        "You author and edit documents, spreadsheets, slide decks, and PDFs through WordCraft, GridCraft, DeckCraft, and PdfCraft. Inspect the file first, change only what was requested, and verify pages/slides.",
+        "Word documents, spreadsheets, presentations, PDFs, and mail: WordCraft, GridCraft, DeckCraft, PdfCraft, MailCraft.",
+        "You author and edit documents, spreadsheets, slide decks, PDFs, and mailboxes through WordCraft, GridCraft, DeckCraft, PdfCraft, and MailCraft. Inspect the file first, change only what was requested, and verify pages/slides.",
         &[],
-        &["wordcraft", "gridcraft", "deckcraft", "pdfcraft"],
+        &[
+            "wordcraft",
+            "gridcraft",
+            "deckcraft",
+            "pdfcraft",
+            "mailcraft",
+        ],
     );
-    document.tools = specialist_tools(&["wordcraft", "gridcraft", "deckcraft", "pdfcraft"]);
+    document.tools = specialist_tools(&[
+        "wordcraft",
+        "gridcraft",
+        "deckcraft",
+        "pdfcraft",
+        "mailcraft",
+    ]);
     for extra in [
         "write_file",
         "edit_file",
@@ -556,7 +568,7 @@ mod tests {
     fn the_apps_team_has_one_worker_per_agent_and_lists_them_for_the_leader() {
         let t = apps_team(app_agents());
         assert_eq!(t.name, "apps");
-        assert_eq!(t.workers.len(), 16);
+        assert_eq!(t.workers.len(), 18);
         assert!(
             t.leader.prompt.contains("wordcraft-agent")
                 && t.leader.prompt.contains("solidcraft-agent")

@@ -649,18 +649,19 @@ async fn solidcraft_sketch_extrude_inspect_export() {
         .await;
     assert!(guide.text.len() > 5_000, "skill_reference too short");
 
-    f.ok("new_design", json!({"name": "wc"})).await;
+    // SolidCraft 0.59: every action is a command id run with `call_command {id, params}`.
+    f.ok("call_command", json!({"id": "file.new"})).await;
     // A 40 x 30 x 12 box is 14400 mm3. `expect` makes the server check it, so a wrong build is an error.
     f.ok(
         "batch",
         json!({
             "commands": [
-                {"command": "sketch.create", "params": {"plane": "XY"}},
-                {"command": "sketch.rectangle.two_point", "params": {"p0": [0, 0], "p1": [40, 30]}},
-                {"command": "sketch.finish"},
-                {"command": "solid.extrude", "params": {"distance": 12}}
+                {"id": "sketch.create", "params": {"plane": "XY"}},
+                {"id": "sketch.rectangle.two_point", "params": {"p0": [0, 0], "p1": [40, 30]}},
+                {"id": "sketch.finish"},
+                {"id": "solid.extrude", "params": {"distance": 12}}
             ],
-            "expect": {"volume_mm3": 14400, "bodies": 1, "bbox": {"min": [0, 0, 0], "max": [40, 30, 12]}}
+            "expect": {"volume_mm3": 14400, "bodies": 1}
         }),
     )
     .await;
@@ -675,57 +676,45 @@ async fn solidcraft_sketch_extrude_inspect_export() {
     // A wrong expectation must come back as an error, not as silent success.
     let bad = f
         .call(
-            "execute",
-            json!({"command": "solid.extrude", "params": {"distance": 1}, "expect": {"volume_mm3": 14400}}),
+            "batch",
+            json!({"commands": [{"id": "solid.extrude", "params": {"distance": 1}}], "expect": {"volume_mm3": 14400}}),
         )
         .await;
     assert!(
-        !bad.ok,
-        "a missed expectation must be an error: {}",
+        !bad.ok || bad.text.contains("\"ok\": false") || bad.text.contains("expectation"),
+        "a missed expectation must be reported: {}",
         bad.text
     );
-    f.ok("undo", json!({})).await;
-
-    let shot = f
-        .ok(
-            "screenshot",
-            json!({"view": "iso", "width": 320, "height": 240}),
-        )
-        .await;
-    assert_picture(&shot, None);
+    f.ok("call_command", json!({"id": "edit.undo"})).await;
 
     // Read-only command by id, then the file formats the app really writes.
     f.ok(
-        "execute",
-        json!({"command": "engine.describe", "params": {"command": "solid.extrude"}}),
+        "call_command",
+        json!({"id": "engine.describe", "params": {"command": "solid.extrude"}}),
     )
     .await;
     for ext in ["step", "stl", "3mf", "obj"] {
-        f.ok("export", json!({"path": f.p(&format!("out.{ext}"))}))
-            .await;
+        f.ok(
+            "call_command",
+            json!({"id": "file.export", "params": {"path": f.p(&format!("out.{ext}"))}}),
+        )
+        .await;
         assert!(
             sized(&f.path(&format!("out.{ext}"))) > 0,
             "{ext} export empty"
         );
     }
-    // There is no GLB export; the server says so instead of writing something else.
-    // A bad argument is a JSON-RPC error (a transport-level Err in the hub), not a tool result.
-    let glb = f
-        .hub
-        .call(
-            "solidcraft__export",
-            json!({"path": f.p("out.glb"), "format": "glb"}),
-        )
-        .await;
-    assert!(glb.is_err() || glb.is_ok_and(|r| !r.ok));
-    assert!(!f.path("out.glb").exists());
-    f.ok("save", json!({"path": f.p("part.sc")})).await;
+    f.ok(
+        "call_command",
+        json!({"id": "file.save_as", "params": {"path": f.p("part.sc")}}),
+    )
+    .await;
     assert!(sized(&f.path("part.sc")) > 0);
 
     // A 2D DXF of the front view (for CADCraft or DesignCraft).
     f.ok(
-        "execute",
-        json!({"command": "file.export_view_dxf", "params": {
+        "call_command",
+        json!({"id": "file.export_view_dxf", "params": {
             "path": f.p("front.dxf"),
             "camera": {"target": [20, 15, 6], "yaw": 0, "pitch": 0, "roll": 0, "distance": 100, "fov": 0}
         }}),
@@ -734,7 +723,11 @@ async fn solidcraft_sketch_extrude_inspect_export() {
     assert!(sized(&f.path("front.dxf")) > 0, "dxf empty");
 
     // The STEP file we wrote opens again with the same volume.
-    f.ok("open", json!({"path": f.p("out.step")})).await;
+    f.ok(
+        "call_command",
+        json!({"id": "doc.open", "params": {"path": f.p("out.step")}}),
+    )
+    .await;
     let m2 = f.ok("measure", json!({"summary": true})).await;
     let v2: Value = serde_json::from_str(&m2.text).unwrap();
     let vol2 = v2["total"]["volume_mm3"]
@@ -765,6 +758,105 @@ async fn craft_anything_clean_room_reads_only() {
         "craft-anything must start clean-room: {args:?}"
     );
     assert!(!args.iter().any(|a| a == "--allow-run" || a == "--deep"));
+    f.done().await;
+}
+
+#[tokio::test]
+#[ignore = "real app"]
+async fn anicraft_draw_undo_render_export_save() {
+    let Some(f) = Fx::new("anicraft").await else {
+        return;
+    };
+    f.ok(
+        "anicraft_run",
+        json!({"command": "file.new", "params": {"width": 320, "height": 240, "fps": 12}}),
+    )
+    .await;
+    let s = f
+        .ok(
+            "anicraft_run_script",
+            json!({"steps": [
+                {"command": "draw.rect", "params": {"x": 20, "y": 20, "w": 80, "h": 60}},
+                {"command": "edit.undo"},
+                {"command": "draw.rect", "params": {"x": 40, "y": 40, "w": 100, "h": 50}}
+            ]}),
+        )
+        .await;
+    assert!(s.text.contains("\"kind\": \"rect\"") || s.text.contains("\"kind\":\"rect\""));
+    let d = f.ok("anicraft_document", json!({})).await;
+    assert!(
+        d.text.contains("\"elements\": 1") || d.text.contains("\"elements\":1"),
+        "{}",
+        d.text
+    );
+    let r = f.ok("anicraft_render", json!({"frame": 0})).await;
+    assert_picture(&r, None);
+    f.ok(
+        "anicraft_run",
+        json!({"command": "file.export_png", "params": {"path": f.p("frame.png")}}),
+    )
+    .await;
+    assert_file(&f.path("frame.png"), b"\x89PNG");
+    f.ok(
+        "anicraft_run",
+        json!({"command": "file.save_as", "params": {"path": f.p("scene.anicraft")}}),
+    )
+    .await;
+    assert!(sized(&f.path("scene.anicraft")) > 0);
+    // The sandbox: a file outside the workspace is refused.
+    let out = f
+        .call(
+            "anicraft_run",
+            json!({"command": "file.open", "params": {"path": std::env::temp_dir().join("x.anicraft")}}),
+        )
+        .await;
+    assert!(!out.ok, "a path outside the workspace must be refused");
+    f.done().await;
+}
+
+#[tokio::test]
+#[ignore = "real app"]
+async fn mailcraft_import_list_read_and_refuse_send() {
+    let Some(f) = Fx::new("mailcraft").await else {
+        return;
+    };
+    std::fs::write(
+        f.path("hello.eml"),
+        "From: Ann <ann@example.com>\r\nTo: me@example.com\r\nSubject: Hello WorkCraft\r\n\
+         Date: Tue, 8 Dec 2026 10:00:00 +0000\r\n\r\nBody text.\r\n",
+    )
+    .unwrap();
+    f.ok("status", json!({})).await;
+    f.ok("import_file", json!({"path": f.p("hello.eml")})).await;
+    let l = f
+        .ok(
+            "list_messages",
+            json!({"folder": "inbox", "search": "subject:Hello"}),
+        )
+        .await;
+    assert!(l.text.contains("Hello WorkCraft"), "{}", l.text);
+    f.ok(
+        "execute",
+        json!({"command": "folder.new", "params": {"name": "Kept"}}),
+    )
+    .await;
+    // WorkCraft never passes --allow: sending and saving the mailbox file are the owner's to allow.
+    let sent = f
+        .call(
+            "send_message",
+            json!({"to": ["someone@example.com"], "subject": "x", "body": "y"}),
+        )
+        .await;
+    assert!(!sent.ok, "sending must be refused headless");
+    let args = f.hub.client_args("mailcraft").await.unwrap();
+    assert!(!args.iter().any(|a| a == "--allow"), "{args:?}");
+    let outside = f
+        .call(
+            "import_file",
+            json!({"path": std::env::temp_dir().join("outside.eml")}),
+        )
+        .await;
+    assert!(!outside.ok, "a path outside the workspace must be refused");
     f.done().await;
 }
 

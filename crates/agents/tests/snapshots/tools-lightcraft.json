@@ -4,7 +4,7 @@
   "server_info": {
     "name": "lightcraft",
     "title": "LightCraft",
-    "version": "0.19.0"
+    "version": "0.22.0"
   },
   "capabilities": {
     "resources": {
@@ -17,7 +17,7 @@
   },
   "tool_count": 17,
   "annotated_count": 17,
-  "schema_bytes": 19018,
+  "schema_bytes": 19016,
   "tools": [
     {
       "name": "command_list",

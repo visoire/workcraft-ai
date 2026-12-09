@@ -245,7 +245,7 @@ mod tests {
 
     #[test]
     fn all_17_specs_have_unique_ids_ports_and_valid_metadata() {
-        assert_eq!(SPECS.len(), 17);
+        assert_eq!(SPECS.len(), 19);
         verify_unique_ports().unwrap();
         let mut ids = BTreeSet::new();
         for s in &SPECS {
@@ -307,7 +307,45 @@ mod tests {
         assert_eq!(m.servers["wordcraft"].args, vec!["mcp"]);
         assert_eq!(m.servers["pdfcraft"].args, vec!["mcp", "--compact"]);
         let live = server(&fake_found("wordcraft", Some(7981)));
-        assert_eq!(live.args, vec!["mcp", "--connect", "127.0.0.1:7981"]);
+        // WordCraft 0.21 finds its window by itself; without a workspace there are no roots to add.
+        assert_eq!(live.args, vec!["mcp"]);
+    }
+
+    #[test]
+    fn live_and_headless_args_carry_the_workspace_roots_for_the_launcher_apps() {
+        let ws = std::env::temp_dir().join(format!("wc-roots-{}", uuid::Uuid::new_v4().simple()));
+        let roots = RootsContext::for_workspace(ws.clone(), ws.join("data"), Vec::new());
+        let w = ws.to_string_lossy().into_owned();
+        let r = |s: &str| s.to_string();
+        let both = vec![
+            r("--automation-read-root"),
+            w.clone(),
+            r("--automation-write-root"),
+            w.clone(),
+        ];
+        assert_eq!(
+            live_mcp_args("wordcraft", 7981, &roots),
+            [vec![r("mcp")], both.clone()].concat()
+        );
+        assert_eq!(
+            live_mcp_args("anicraft", 9878, &roots),
+            [vec![r("mcp"), r("--bridge"), r("9878")], both.clone()].concat()
+        );
+        assert_eq!(
+            live_mcp_args("mailcraft", 7993, &roots),
+            vec![r("mcp"), r("--connect"), r("127.0.0.1:7993")]
+        );
+        let mail = spec_by_id("mailcraft").expect("mailcraft spec");
+        assert_eq!(
+            headless_mcp_args(mail, &roots),
+            vec![r("mcp"), r("--files"), w]
+        );
+        let ani = spec_by_id("anicraft").expect("anicraft spec");
+        assert_eq!(
+            headless_mcp_args(ani, &roots),
+            [vec![r("mcp")], both].concat()
+        );
+        let _ = std::fs::remove_dir_all(&ws);
     }
 
     #[test]

@@ -36,6 +36,7 @@ enum ArgsKind {
     ShortRoots,
     CleanRoomInbox,
     SolidHeadless,
+    FilesDir,
 }
 
 const TARGETS: &[ProbeTarget] = &[
@@ -158,6 +159,20 @@ const TARGETS: &[ProbeTarget] = &[
         cli: "solidcraft-cli",
         args_kind: ArgsKind::SolidHeadless,
     },
+    ProbeTarget {
+        id: "anicraft",
+        label: "AniCraft",
+        folder: "AniCraft",
+        cli: "anicraft-cli",
+        args_kind: ArgsKind::Roots,
+    },
+    ProbeTarget {
+        id: "mailcraft",
+        label: "MailCraft",
+        folder: "MailCraft",
+        cli: "mailcraft-cli",
+        args_kind: ArgsKind::FilesDir,
+    },
 ];
 
 fn find_cli(target: &ProbeTarget) -> Option<PathBuf> {
@@ -249,6 +264,7 @@ fn build_args(kind: ArgsKind, scratch: &Path) -> Vec<String> {
         ArgsKind::SolidHeadless => {
             vec!["mcp".into(), "--headless".into(), "--allow-path".into(), s]
         }
+        ArgsKind::FilesDir => vec!["mcp".into(), "--files".into(), s],
     }
 }
 

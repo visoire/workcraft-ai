@@ -1,9 +1,9 @@
 //! L2 Contract Snapshot & Budget Suite (`T6.1`).
 //!
-//! Validates all 17 saved tool-surface snapshots (`tests/snapshots/tools-<app>.json`) against
+//! Validates all 19 saved tool-surface snapshots (`tests/snapshots/tools-<app>.json`) against
 //! `workcraft_agents::craft::SPECS`, lean profile token caps, tool naming constraints, `VerbMap`
 //! targets, and global tool budgets (`LOCAL_TOOL_BUDGET` = 60, `CLOUD_TOOL_BUDGET` = 128).
-//! Also includes a live drift check (`--ignored` / `WORKCRAFT_LIVE_APPS=1`) against all 17
+//! Also includes a live drift check (`--ignored` / `WORKCRAFT_LIVE_APPS=1`) against all 19
 //! installed `<app>-cli mcp` binaries.
 
 use std::collections::{BTreeSet, HashSet};
@@ -94,8 +94,8 @@ fn check_verb_target(app_id: &str, verb_label: &str, target: VerbTarget, names: 
 }
 
 #[test]
-fn all_17_snapshots_match_lean_profiles_verb_maps_and_token_caps() {
-    assert_eq!(specs().len(), 17);
+fn all_snapshots_match_lean_profiles_verb_maps_and_token_caps() {
+    assert_eq!(specs().len(), 19);
     let mut all_lean_tools: Vec<ToolSpec> = Vec::new();
 
     for spec in specs() {
@@ -213,7 +213,7 @@ fn all_17_snapshots_match_lean_profiles_verb_maps_and_token_caps() {
         all_lean_tools.extend(lean_headless);
     }
 
-    // Global budget check across all 17 apps simultaneously connected:
+    // Global budget check across all 19 apps simultaneously connected:
     let builtins: Vec<ToolSpec> = (0..12)
         .map(|i| ToolSpec {
             name: format!("builtin_{i}"),
@@ -246,13 +246,13 @@ fn all_17_snapshots_match_lean_profiles_verb_maps_and_token_caps() {
     assert!(
         cloud_kept
             .iter()
-            .any(|t| t.name == "solidcraft__new_design"),
+            .any(|t| t.name == "solidcraft__call_command"),
         "@solidcraft tools must survive cloud budget trimming"
     );
 }
 
 #[tokio::test]
-#[ignore = "spawns all 17 installed <app>-cli mcp processes; run with --include-ignored"]
+#[ignore = "spawns all 19 installed <app>-cli mcp processes; run with --include-ignored"]
 async fn live_installed_apps_match_contract_snapshots() {
     let scratch =
         std::env::temp_dir().join(format!("wc-contract-{}", uuid::Uuid::new_v4().simple()));
@@ -264,8 +264,8 @@ async fn live_installed_apps_match_contract_snapshots() {
     let found = discover();
     assert_eq!(
         found.len(),
-        17,
-        "expected all 17 ArtCraft apps installed on this machine, found: {:?}",
+        19,
+        "expected all 19 Craft apps installed on this machine, found: {:?}",
         found.iter().map(|f| f.id).collect::<Vec<_>>()
     );
 

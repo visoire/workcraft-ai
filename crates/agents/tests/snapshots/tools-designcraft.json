@@ -4,16 +4,20 @@
   "server_info": {
     "name": "designcraft",
     "title": "DesignCraft",
-    "version": "0.18.0",
+    "version": "0.22.0",
     "websiteUrl": "https://getartcraft.com/apps/designcraft"
   },
   "capabilities": {
-    "resources": {},
-    "tools": {}
+    "resources": {
+      "listChanged": false
+    },
+    "tools": {
+      "listChanged": false
+    }
   },
   "tool_count": 26,
   "annotated_count": 26,
-  "schema_bytes": 21136,
+  "schema_bytes": 21452,
   "tools": [
     {
       "name": "list_commands",
@@ -111,6 +115,7 @@
       "name": "new_document",
       "required": [],
       "properties": [
+        "binding",
         "bleed",
         "columns",
         "facingPages",
@@ -411,6 +416,7 @@
         "fit",
         "frameEdges",
         "guides",
+        "linkBadge",
         "page",
         "panel",
         "rulers",

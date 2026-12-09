@@ -93,7 +93,7 @@ Edit `.github/repo.json` and run `meta` again whenever the description or topics
 
 **Suggested short description** (GitHub limit 350 characters):
 
-> Alpha: local-first AI chat and multi-agent desktop app in Rust (egui). Ollama or your own API keys, MCP, 17 Craft apps. MIT OR Apache-2.0.
+> Alpha: local-first AI chat and multi-agent desktop app in Rust (egui). Ollama or your own API keys, MCP, 19 Craft apps. MIT OR Apache-2.0.
 
 **Topics** (GitHub allows 20): `ai`, `ai-agents`, `multi-agent`, `chatbot`, `llm`, `mcp`, `model-context-protocol`, `ollama`, `rust`, `egui`,
 `local-first`, `privacy`, `desktop-app`, `windows`, `claude`, `openai`, `deepseek`, `agent-skills`, `alpha`, `open-source`.

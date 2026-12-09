@@ -382,9 +382,9 @@ mod tests {
         let root =
             std::env::temp_dir().join(format!("wc-bundle-{}", uuid::Uuid::new_v4().simple()));
         let first = install_bundled(&root);
-        assert_eq!(first.len(), 17, "{first:?}");
+        assert_eq!(first.len(), 19, "{first:?}");
         let s = Skills::scan(std::slice::from_ref(&root));
-        assert_eq!(s.list().len(), 17);
+        assert_eq!(s.list().len(), 19);
         assert!(s.read("WordCraft", None).unwrap().contains("wordcraft-cli"));
         // A user edit survives a second install.
         let f = root.join("wordcraft").join("SKILL.md");

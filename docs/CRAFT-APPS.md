@@ -1,10 +1,10 @@
 # Craft apps in WorkCraft chat
 
-How WorkCraft chat connects to the 17 Craft apps (the 16 of the ArtCraft lineup plus SolidCraft), what the model
+How WorkCraft chat connects to the 19 Craft apps (the 16 of the ArtCraft lineup plus SolidCraft, AniCraft and MailCraft), what the model
 sees, what asks for approval, and what has been tested against the real installed apps. Design background and the
 measurements behind it: [PLAN.md](../PLAN.md). Architecture: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-Everything marked *measured* was run on Windows 11 on 2026-11-06 with the apps installed on this machine. Linux and
+Everything marked *measured* was run on Windows 11 on 2026-12-09 with the apps installed on this machine. Linux and
 macOS install layouts are coded from the apps' documentation and **not verified**.
 
 ## The idea in one paragraph
@@ -14,7 +14,15 @@ installed app, starts the server with safe sandbox roots, shows the model a lean
 as read, write or gated, saves the pictures the apps return, and keeps one writer per app in Team mode. One registry,
 `crates/agents/src/craft/spec.rs`, holds every per-app fact; adding an app is one entry there plus an icon and a skill.
 
-## Versions checked on 2026-11-06
+## Versions checked on 2026-12-09
+
+All 19 apps installed by the ArtCraft Launcher were probed (`cargo run -p workcraft-agents --example probe_apps`), `apps_contract` passed against the installed apps and the 24 workflows of
+`apps_headless` passed. Changes that mattered: **WordCraft 0.21** ignores `--connect` and needs both automation roots in every mode, so Live starts
+`mcp` with the workspace roots and the CLI finds the window itself; **SolidCraft 0.59** has 8 tools and runs everything else as commands through
+`call_command`; **AniCraft 0.3.0** and **MailCraft 0.17.0** are new; VectorCraft and FigCraft lost two lean tools each to stay under the token cap.
+NoteCraft 0.0.31 (also in the launcher) has no MCP server and is not connected.
+
+### Versions checked on 2026-11-06
 
 All 17 apps in `artcraft/apps` were probed (`cargo run -p workcraft-agents --example probe_apps`), `apps_contract` passed against the installed apps and the 22 workflows of
 `apps_headless` passed. Changes that mattered: **MaterialCraft 0.2.0** saves native `.sbs` packages (`.mcraft` is no longer supported), **Craft Anything 0.5.0** adds
@@ -24,23 +32,23 @@ All 17 apps in `artcraft/apps` were probed (`cargo run -p workcraft-agents --exa
 
 | # | App | Version | Tier | Kind | Headless workflow tested | Live window tested |
 | -: | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | PhotoCraft | 0.21.0 | A | photos | yes: open, blur, preview, export (output differs from input) | yes |
-| 2 | VectorCraft | 0.22.0 | A | vector art | yes: shape, text, preview, SVG and PNG export | yes |
-| 3 | FilmCraft | 0.18.0 | A | video | yes: import MP4, sequence from clip, frame render | yes |
-| 4 | LightCraft | 0.19.0 | A | RAW photos | yes: import, develop, render, JPEG export | not tested |
-| 5 | PdfCraft | 0.19.0 | existing | PDF | yes: create, add text, save, reopen, extract, render | no live bridge upstream |
-| 6 | EffectCraft | 0.22.0 | B | motion | yes: new project, comp, layer, frame, save | not tested |
-| 7 | DesignCraft | 0.18.0 | A | layout | yes: document, place image, page render, PNG export | not tested |
-| 8 | FigCraft | 0.16.0 | B | interface design | yes: frame and text nodes, screenshot, SVG export, save | not tested |
-| 9 | TextureCraft | 0.4.0 | B | 3D texture painting | yes: project, stroke, CPU render, map export, save | not tested |
-| 10 | MaterialCraft | 0.2.0 | B | procedural materials | yes: PBR graph, render, map export, package save | not tested |
-| 11 | WordCraft | 0.16.0 | existing | documents | yes: type, read back, page render, `.docx` | not tested |
-| 12 | SoundCraft | 0.18.0 | B | audio | yes: import WAV, inspect, bounce, save | not tested |
-| 13 | DeckCraft | 0.16.0 | existing | presentations | yes: text box, render, `.pptx` contains the text | not tested |
-| 14 | CADCraft | 0.18.0 | B | CAD | yes: script, inspect, render, DXF save | not tested |
-| 15 | GridCraft | 0.17.0 | existing | spreadsheets | yes: formula `=SUM` evaluates to 42, `.xlsx` | not tested |
-| 16 | Craft Anything | 0.5.0 | C | software exploration | read-only: session, brief, investigation; started `--clean-room` | no live bridge upstream |
-| + | SolidCraft | 0.30.1 | C | solid CAD | yes: guide, box with `expect` (14400 mm3 measured), undo, picture, STEP/STL/3MF/OBJ, `.sc`, DXF of a view, STEP reopens with the same volume | yes |
+| 1 | PhotoCraft | 0.24.4 | A | photos | yes: open, blur, preview, export (output differs from input) | yes |
+| 2 | VectorCraft | 0.25.3 | A | vector art | yes: shape, text, preview, SVG and PNG export | yes |
+| 3 | FilmCraft | 0.21.1 | A | video | yes: import MP4, sequence from clip, frame render | yes |
+| 4 | LightCraft | 0.22.0 | A | RAW photos | yes: import, develop, render, JPEG export | not tested |
+| 5 | PdfCraft | 0.23.2 | existing | PDF | yes: create, add text, save, reopen, extract, render | no live bridge upstream |
+| 6 | EffectCraft | 0.26.0 | B | motion | yes: new project, comp, layer, frame, save | not tested |
+| 7 | DesignCraft | 0.22.0 | A | layout | yes: document, place image, page render, PNG export | not tested |
+| 8 | FigCraft | 0.20.0 | B | interface design | yes: frame and text nodes, screenshot, SVG export, save | not tested |
+| 9 | TextureCraft | 0.7.2 | B | 3D texture painting | yes: project, stroke, CPU render, map export, save | not tested |
+| 10 | MaterialCraft | 0.5.0 | B | procedural materials | yes: PBR graph, render, map export, package save | not tested |
+| 11 | WordCraft | 0.21.0 | existing | documents | yes: type, read back, page render, `.docx` | yes: `list_documents` sees the open window (roots, no address) |
+| 12 | SoundCraft | 0.21.0 | B | audio | yes: import WAV, inspect, bounce, save | not tested |
+| 13 | DeckCraft | 0.20.0 | existing | presentations | yes: text box, render, `.pptx` contains the text | not tested |
+| 14 | CADCraft | 0.21.0 | B | CAD | yes: script, inspect, render, DXF save | not tested |
+| 15 | GridCraft | 0.20.0 | existing | spreadsheets | yes: formula `=SUM` evaluates to 42, `.xlsx` | not tested |
+| 16 | Craft Anything | 0.7.0 | C | software exploration | read-only: session, brief, investigation; started `--clean-room` | no live bridge upstream |
+| + | SolidCraft | 0.59.0 | C | solid CAD | yes: `file.new`, box with `expect` (14400 mm3 measured), `edit.undo`, STEP/STL/3MF/OBJ, `.sc`, DXF of a view, `doc.open` reopens the STEP | yes |
 
 "Tested" means a real `<app>-cli mcp` process was started and the call sequence in
 `crates/agents/tests/apps_headless.rs` passed. Live means the real desktop window was started with `--control <port>`,
@@ -51,9 +59,9 @@ those apps are covered by the headless workflow and the contract snapshot, not b
 
 For each app, in this order: the `<APP>_CLI` environment variable (for example `PHOTOCRAFT_CLI`; an invalid value is an
 error, never a silent fallback), the `craft_apps` override in `config.json`, `Program Files\<App>`,
-`Program Files\ArtCraft\<App>` (where the ArtCraft Launcher installs eight apps), `%LOCALAPPDATA%\Programs`, then `PATH`.
+`Program Files\ArtCraft\<App>` (where the ArtCraft Launcher installs most apps), `%LOCALAPPDATA%\Programs`, then `PATH`.
 `craft.list` (or the `craft_status` tool) prints version, paths, mode, port, health and the tool count. On this machine
-`craft.list` finds **17 of 17**.
+`craft.list` finds **19 of 19**.
 
 ## Modes
 
@@ -81,7 +89,7 @@ Fixed per app, all different, none of them 7878. `verify_unique_ports()` refuses
 | App | Port | Bridge flag | How the CLI authenticates |
 | :--- | -: | :--- | :--- |
 | LightCraft | 7980 | `--connect` | none |
-| WordCraft | 7981 | `--connect HOST:PORT` | `control-key.local-<port>` |
+| WordCraft | 7981 | none since 0.21: `mcp` with both roots finds the open window | the CLI handles it |
 | GridCraft | 7982 | `--connect PORT` | `~/.gridcraft/control-<port>.token` |
 | DeckCraft | 7983 | `--connect PORT` | none |
 | PhotoCraft | 7984 | `--bridge HOST:PORT` | `--control-token-file` (64 hex, in `%TEMP%`) |
@@ -93,6 +101,8 @@ Fixed per app, all different, none of them 7878. `verify_unique_ports()` refuses
 | TextureCraft | 7990 | `--bridge PORT` | `%TEMP%\texturecraft-control-<port>.token` |
 | MaterialCraft | 7991 | `--bridge PORT` | `%TEMP%\materialcraft-control-<port>.token` |
 | SolidCraft | 7992 | `--connect HOST:PORT` | none |
+| MailCraft | 7993 | `--connect HOST:PORT` | none; the window asks before sending, saving or deleting |
+| AniCraft | 9878 | `--bridge PORT` plus both roots | the CLI reads `control.json` in `%APPDATA%\AniCraft` |
 | FilmCraft | 9876 | `--bridge HOST:PORT` | `FILMCRAFT_CONTROL_TOKEN` (64 hex, mandatory) |
 | EffectCraft | 9877 | `--bridge PORT` | none |
 | PdfCraft, Craft Anything | n/a | no bridge | n/a |
@@ -217,7 +227,7 @@ parallel (tested with a scripted model).
 $env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
 cargo test --workspace                                                    # offline, a few seconds
 $env:WORKCRAFT_LIVE_APPS = "1"
-cargo test -p workcraft-agents --test apps_contract -- --include-ignored  # re-probes all 17 installed servers
+cargo test -p workcraft-agents --test apps_contract -- --include-ignored  # re-probes all 19 installed servers
 cargo test -p workcraft-agents --test apps_headless -- --include-ignored --test-threads=4
 cargo test -p workcraft-agents --test apps_live -- --include-ignored --test-threads=1   # opens real windows
 ```
@@ -225,8 +235,8 @@ cargo test -p workcraft-agents --test apps_live -- --include-ignored --test-thre
 | Suite | File | What | Measured on 2026-11-06 |
 | :--- | :--- | :--- | :--- |
 | L1 unit | `src/**` | registry invariants, classifier, quirks, handoff | passes |
-| L2 contract | `tests/apps_contract.rs` | snapshots in `tests/snapshots/`, lean profiles exist, token caps, live drift check | 2 passed, 17 of 17 servers, about 2 s |
-| L3 headless | `tests/apps_headless.rs` | one workflow per app, handoff | 22 passed (17 apps, 1 handoff, 4 failure cases), 8 s |
+| L2 contract | `tests/apps_contract.rs` | snapshots in `tests/snapshots/`, lean profiles exist, token caps, live drift check | 2 passed, 19 of 19 servers, about 5 s |
+| L3 headless | `tests/apps_headless.rs` | one workflow per app, handoff | 24 passed (19 apps, 1 handoff, 4 failure cases), 13 s |
 | L4 live | `tests/apps_live.rs` | PhotoCraft, VectorCraft, FilmCraft, SolidCraft windows | 4 passed |
 | L5 engine | `tests/engine.rs` | scripted model, approvals, gates, leases, vision, Craft Anything inbox | 19 passed |
 | L7 failure | in `apps_headless.rs` | missing binary, closed port, path outside root, killed child | 4 passed |
@@ -254,8 +264,10 @@ tools and prompt, Ollama ran them with its default window of 4,096 tokens and **
 system prompt and the tool list. The models were answering without seeing their tools. Since alpha.4 the window is stated (16,384),
 a request carries only the tools of the apps the question is about, and an overflow is an error. See [AI.md](AI.md).
 
-Other things these runs found, all fixed: a tool call whose JSON had one closing brace too many (DeepSeek), `null` for every optional
-argument (small models), calls to tools an app does not have (the error now lists the real ones), `skill` for `name` in `read_skill`,
+Other things these runs found, all fixed: a tool call whose JSON had one closing brace too many (DeepSeek), 
+ull` for every optional
+argument (small models), calls to tools an app does not have (the error now lists the real ones), `skill` for 
+ame` in `read_skill`,
 one successful call repeated 50 times. The local models are still unreliable at multi-step work: 3 of 4 is one run each, not a rate.
 The files DeepSeek produced were checked for existence and size and the values (volume 14,400 mm3, A3 = 42) were read from the app;
 nobody looked at the SVG or PNG as a picture.

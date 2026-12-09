@@ -42,7 +42,7 @@ It is one of two sibling projects:
 | A native desktop app, a CLI and an MCP server in pure Rust | A web app, a hosted service or a mobile app |
 | Local-first: chats and settings are plain files in `~/workcraft/chat` | A cloud product: there is no account, no telemetry and no server of ours |
 | A client for models you choose (Ollama, LM Studio, Claude, ChatGPT, Gemini, DeepSeek, Grok, GLM, Mistral, Groq, OpenRouter, Together or any OpenAI-compatible endpoint) | A model: it ships none and sells no tokens |
-| A way to connect 17 Craft apps and any MCP server to a chat | A replacement for those apps, and not an official ArtCraft product |
+| A way to connect 19 Craft apps and any MCP server to a chat | A replacement for those apps, and not an official ArtCraft product |
 | An alpha you can try today | Stable, signed or packaged for any store |
 
 ## Features
@@ -59,9 +59,9 @@ It is one of two sibling projects:
 - **Tools you control.** File tools confined to a workspace folder, every MCP tool, and the Craft apps' control
   channels. Reads never ask, writes wait for **Allow / Deny** in manual mode, and paid, code-running and deleting tools
   always ask, even in Auto.
-- **17 Craft apps, found automatically.** PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, EffectCraft,
-  DesignCraft, FigCraft, TextureCraft, MaterialCraft, WordCraft, SoundCraft, DeckCraft, CADCraft, GridCraft, SolidCraft
-  and Craft Anything. Headless by default, live in the app window on request, pictures they return are shown in the chat.
+- **19 Craft apps, found automatically.** PhotoCraft, VectorCraft, FilmCraft, LightCraft, PdfCraft, EffectCraft,
+  DesignCraft, FigCraft, TextureCraft, MaterialCraft, WordCraft, SoundCraft, DeckCraft, CADCraft, GridCraft, SolidCraft,
+  AniCraft, MailCraft and Craft Anything. Headless by default, live in the app window on request, pictures they return are shown in the chat.
 - **Cheap and reliable.** A tool router sends only the tools the chat needs (a greeting costs a few thousand prompt
   tokens, not tens of thousands), history is fitted to the context window, requests are retried with readable
   notices, and the cost of every reply is shown.

@@ -4,7 +4,7 @@
   "server_info": {
     "name": "effectcraft",
     "title": "EffectCraft (headless)",
-    "version": "0.22.0"
+    "version": "0.26.0"
   },
   "capabilities": {
     "resources": {
@@ -17,7 +17,7 @@
   },
   "tool_count": 27,
   "annotated_count": 27,
-  "schema_bytes": 25164,
+  "schema_bytes": 26981,
   "tools": [
     {
       "name": "list_commands",
@@ -264,11 +264,14 @@
       "name": "render_frame",
       "required": [],
       "properties": [
+        "columns",
         "comp",
         "inline",
+        "labels",
         "max_side",
         "path",
         "time",
+        "times",
         "transparent"
       ],
       "annotations": {
@@ -425,9 +428,12 @@
       "name": "render_preview",
       "required": [],
       "properties": [
+        "columns",
         "comp",
+        "labels",
         "max_side",
         "time",
+        "times",
         "transparent"
       ],
       "annotations": {

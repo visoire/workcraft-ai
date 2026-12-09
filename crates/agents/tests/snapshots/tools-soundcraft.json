@@ -3,15 +3,20 @@
   "label": "SoundCraft",
   "server_info": {
     "name": "soundcraft",
-    "version": "0.18.0"
+    "title": "SoundCraft",
+    "version": "0.21.0"
   },
   "capabilities": {
-    "resources": {},
-    "tools": {}
+    "resources": {
+      "listChanged": false
+    },
+    "tools": {
+      "listChanged": false
+    }
   },
   "tool_count": 17,
   "annotated_count": 0,
-  "schema_bytes": 4120,
+  "schema_bytes": 4127,
   "tools": [
     {
       "name": "list_commands",

@@ -4,7 +4,7 @@
   "server_info": {
     "name": "cadcraft",
     "title": "CADCraft",
-    "version": "0.18.0"
+    "version": "0.21.0"
   },
   "capabilities": {
     "resources": {
@@ -16,7 +16,7 @@
   },
   "tool_count": 12,
   "annotated_count": 0,
-  "schema_bytes": 5744,
+  "schema_bytes": 5798,
   "tools": [
     {
       "name": "command_line",
@@ -102,6 +102,7 @@
         "layer",
         "limit",
         "offset",
+        "query",
         "window"
       ],
       "annotations": null

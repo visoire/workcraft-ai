@@ -91,7 +91,7 @@ through `craft::router`. Details, measurements and what was not verified: [AI.md
 The vendors' own `<app>-cli mcp` servers are reused, not reimplemented. `crates/agents/src/craft/` wraps them:
 
 ```
-SPECS (spec.rs, 17 AppSpec) --> discover.rs  --> Found { cli, gui, version }
+SPECS (spec.rs, 19 AppSpec) --> discover.rs  --> Found { cli, gui, version }
                           \--> live.rs      --> ServerEntry (headless: roots, no window | live: --control port + token)
                            \-> policy.rs    --> lean filter, tool budget, Read | Mutate | Gated
                             \> quirks.rs    --> path rewriting, image/data-URI normalization

@@ -234,7 +234,7 @@ impl Tools {
 
     fn builtin_specs(&self) -> Vec<ToolSpec> {
         let path_d = "File path. Relative paths are in the workspace; absolute paths (C:\\Users\\..., /home/...) and ~/ reach any folder on this computer.";
-        let app_d = "Craft app id or name (photocraft, vectorcraft, filmcraft, lightcraft, pdfcraft, effectcraft, designcraft, figcraft, texturecraft, materialcraft, wordcraft, soundcraft, deckcraft, cadcraft, gridcraft, solidcraft, craft-anything).";
+        let app_d = "Craft app id or name (photocraft, vectorcraft, filmcraft, lightcraft, pdfcraft, effectcraft, designcraft, figcraft, texturecraft, materialcraft, wordcraft, soundcraft, deckcraft, cadcraft, gridcraft, solidcraft, craft-anything, anicraft, mailcraft).";
         let mut v = vec![
             ToolSpec::new(
                 "read_file",
@@ -312,8 +312,8 @@ impl Tools {
             // Uniform `craft_*` facade across all 17 ArtCraft apps (D5, T3.5, T5.1):
             ToolSpec::new(
                 "craft_status",
-                "Report installed, connected, and live status (version, mode, port, tool count, health) for one Craft app or all 17 ArtCraft apps.",
-                obj(json!({ "app": sp("Optional Craft app id; omit for all 17 apps") }), &[]),
+                "Report installed, connected, and live status (version, mode, port, tool count, health) for one Craft app or all 19 Craft apps.",
+                obj(json!({ "app": sp("Optional Craft app id; omit for all 19 apps") }), &[]),
             ).read_only(),
             ToolSpec::new(
                 "craft_activate",
@@ -1541,6 +1541,7 @@ impl Tools {
                     | RootsPolicy::RepeatableAutomation
                     | RootsPolicy::RelativeReadWrite
                     | RootsPolicy::AllowPath
+                    | RootsPolicy::FilesDir
             )
         }) && active_mode == CraftMode::Headless;
 
@@ -2050,6 +2051,17 @@ fn build_verb_invocation(
                         out.insert("query".into(), f.clone());
                         out.insert("filter".into(), f);
                     }
+                    // SolidCraft 0.59's `find_commands` takes only `query`, and it needs at least one word.
+                    if subtool == "find_commands" {
+                        out.remove("filter");
+                        let blank = out
+                            .get("query")
+                            .and_then(Value::as_str)
+                            .is_none_or(|q| q.trim().is_empty());
+                        if blank {
+                            out.insert("query".into(), json!("file new open save export"));
+                        }
+                    }
                 }
                 "craft_run" => {
                     let cmd = args
@@ -2059,7 +2071,8 @@ fn build_verb_invocation(
                     let params = args.get("params").cloned().unwrap_or_else(|| json!({}));
                     out.clear();
                     match subtool {
-                        "command_run" => {
+                        // `call_command`: SolidCraft 0.59
+                        "command_run" | "call_command" => {
                             out.insert("id".into(), Value::String(cmd.into()));
                             out.insert("params".into(), params);
                         }
@@ -2080,7 +2093,8 @@ fn build_verb_invocation(
                         .cloned()
                         .unwrap_or_else(|| json!([]));
                     out.clear();
-                    if subtool == "command_batch" {
+                    // `anicraft_run_script`: AniCraft 0.3 (`steps: [{command, params}]`)
+                    if subtool == "command_batch" || subtool == "anicraft_run_script" {
                         out.insert("steps".into(), steps);
                     } else {
                         out.insert("commands".into(), steps);

@@ -4867,7 +4867,7 @@ dependencies = [
 
 [[package]]
 name = "workcraft-agents"
-version = "0.1.0-alpha.9"
+version = "0.1.0-alpha.10"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -4892,7 +4892,7 @@ dependencies = [
 
 [[package]]
 name = "workcraft-app"
-version = "0.1.0-alpha.9"
+version = "0.1.0-alpha.10"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -4908,7 +4908,7 @@ dependencies = [
 
 [[package]]
 name = "workcraft-cli"
-version = "0.1.0-alpha.9"
+version = "0.1.0-alpha.10"
 dependencies = [
  "serde_json",
  "tokio",
@@ -4920,7 +4920,7 @@ dependencies = [
 
 [[package]]
 name = "workcraft-control"
-version = "0.1.0-alpha.9"
+version = "0.1.0-alpha.10"
 dependencies = [
  "async-trait",
  "serde",
@@ -4932,7 +4932,7 @@ dependencies = [
 
 [[package]]
 name = "workcraft-core"
-version = "0.1.0-alpha.9"
+version = "0.1.0-alpha.10"
 dependencies = [
  "chrono",
  "serde",
@@ -4943,7 +4943,7 @@ dependencies = [
 
 [[package]]
 name = "workcraft-llm"
-version = "0.1.0-alpha.9"
+version = "0.1.0-alpha.10"
 dependencies = [
  "async-trait",
  "bytes",
@@ -4957,7 +4957,7 @@ dependencies = [
 
 [[package]]
 name = "workcraft-mcp"
-version = "0.1.0-alpha.9"
+version = "0.1.0-alpha.10"
 dependencies = [
  "async-trait",
  "futures-util",
@@ -4970,7 +4970,7 @@ dependencies = [
 
 [[package]]
 name = "workcraft-store"
-version = "0.1.0-alpha.9"
+version = "0.1.0-alpha.10"
 dependencies = [
  "serde",
  "serde_json",

@@ -10,7 +10,7 @@ const WORDMARK_BLUE: &[u8] = include_bytes!("../assets/wordmark-blue.png");
 const WINDOW_ICON: &[u8] = include_bytes!("../assets/window-icon.png");
 
 /// Craft app name -> icon. The names match the MCP server names (`photocraft__...` tools).
-const APPS: [(&str, &[u8]); 17] = [
+const APPS: [(&str, &[u8]); 19] = [
     (
         "photocraft",
         include_bytes!("../assets/icons/photocraft.png"),
@@ -58,6 +58,8 @@ const APPS: [(&str, &[u8]); 17] = [
         "craft-anything",
         include_bytes!("../assets/icons/craft-anything.png"),
     ),
+    ("anicraft", include_bytes!("../assets/icons/anicraft.png")),
+    ("mailcraft", include_bytes!("../assets/icons/mailcraft.png")),
 ];
 
 fn decode(bytes: &[u8]) -> Option<ColorImage> {

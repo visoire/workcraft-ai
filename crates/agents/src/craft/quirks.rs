@@ -144,7 +144,7 @@ pub async fn post_call(
     // Surface async polling guidance for SolidCraft `still running:` responses (T2.6).
     if srv == "solidcraft" && res.text.contains("still running") {
         res.text.push_str(
-            "\n[Hint: call `solidcraft__running` or `solidcraft__pending` to poll until this operation finishes.]",
+            "\n[Hint: call `solidcraft__pending` to poll until this operation finishes.]",
         );
     }
 

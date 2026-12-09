@@ -4,7 +4,7 @@
   "server_info": {
     "name": "vectorcraft",
     "title": "VectorCraft",
-    "version": "0.22.0"
+    "version": "0.25.3"
   },
   "capabilities": {
     "completions": {},
@@ -15,9 +15,9 @@
     "resources": {},
     "tools": {}
   },
-  "tool_count": 33,
-  "annotated_count": 33,
-  "schema_bytes": 40491,
+  "tool_count": 34,
+  "annotated_count": 34,
+  "schema_bytes": 45821,
   "tools": [
     {
       "name": "command_list",
@@ -266,6 +266,7 @@
         "shape"
       ],
       "properties": [
+        "anchors",
         "cap",
         "cx",
         "cy",
@@ -424,6 +425,8 @@
         "path"
       ],
       "properties": [
+        "importer",
+        "params",
         "path"
       ],
       "annotations": {
@@ -627,6 +630,18 @@
         "openWorldHint": false,
         "readOnlyHint": false,
         "title": "Redo"
+      }
+    },
+    {
+      "name": "agent_folders",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Agent folders"
       }
     }
   ]

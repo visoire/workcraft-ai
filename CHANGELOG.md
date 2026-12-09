@@ -6,6 +6,31 @@ All notable changes to WorkCraft chat. The format follows [Keep a Changelog](htt
 maintainer says so. Every meaningful change raises the alpha number (`0.1.0-alpha.N`) in `Cargo.toml` and adds an entry at
 the top of this file under `## [0.1.0-alpha.N] - YYYY-MM-DD`.
 
+## [0.1.0-alpha.10] - 2026-12-09
+
+### AniCraft and MailCraft join, the launcher's newest apps, live connections that work again
+
+- **19 Craft apps.** AniCraft 0.3.0 (2D animation, in the video specialist) and MailCraft 0.17.0 (mail, calendar, people and tasks,
+  in the document specialist) are found, connected and listed like the others: icon, bundled skill, lean profile, verbs
+  (`craft_open`, `craft_save`, `craft_run`, `craft_batch`, ...), snapshot and a headless workflow each.
+- **Newest apps from the ArtCraft Launcher.** Checked against the apps installed today: AniCraft 0.3.0, CADCraft 0.21.0, Craft Anything 0.7.0,
+  DeckCraft 0.20.0, DesignCraft 0.22.0, EffectCraft 0.26.0, FigCraft 0.20.0, FilmCraft 0.21.1, GridCraft 0.20.0, LightCraft 0.22.0,
+  MailCraft 0.17.0, MaterialCraft 0.5.0, PdfCraft 0.23.2, PhotoCraft 0.24.4, SolidCraft 0.59.0, SoundCraft 0.21.0, TextureCraft 0.7.2,
+  VectorCraft 0.25.3, WordCraft 0.21.0. All 19 snapshots are new; the live contract and the 24 headless workflows pass. NoteCraft 0.0.31 has
+  no MCP server yet and is not connected.
+- **WordCraft Live works again.** WordCraft 0.21 ignores `--connect` and refuses to start without its sandbox folders; Live mode now starts
+  `mcp` with the workspace roots, and the CLI finds the open window by itself.
+- **SolidCraft 0.59.** The server now has 8 tools (`find_commands`, `call_command`, `batch`, `inspect_design`, `measure`, `body_topology`,
+  `skill_reference`, `pending`); open, new, save and export run as commands (`doc.open`, `file.new`, `file.save`, `file.export`), the
+  handoff opens files with `call_command`, and `craft_commands` never sends an empty query. The skill is rewritten for 0.59.
+- **Safer approvals.** Sending mail (`mailcraft__send_message`, `compose.send`, `compose.sendLater`, `mail.sendAgain`, `mail.resend`) and
+  SolidCraft plug-ins (`plugin.install`, `plugin.run`, `plugin.screen_run`) always ask, also in Auto. WorkCraft never passes MailCraft's
+  `--allow` flag, so its mailbox file, sending, permanent deletes and accounts stay the owner's to allow.
+- **Lean profiles under the cap again.** VectorCraft (without `set_paint`, `add_text`) and FigCraft (without `create_node`, `set_properties`;
+  both still work through `run_command`) are back under 5,000 tokens; Craft Anything 0.7 adds `core_evidence_groups_list` to its default set.
+- **Workspace connection checked.** `workcraft-cli mcp clients` and `mcp setup --dry-run` find Claude Code, Claude Desktop, Cursor,
+  Antigravity, OpenCode and VS Code; through `workcraft-cli mcp`, `craft_list` reports all 19 apps and `craft_test` connects AniCraft,
+  MailCraft, SolidCraft and WordCraft.
 ## [0.1.0-alpha.9] - 2026-11-06
 
 ### Chats that keep working, more @ and / , a calmer and livelier Blip, the newest Craft apps, ready to publish

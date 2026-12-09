@@ -3,15 +3,21 @@
   "label": "TextureCraft",
   "server_info": {
     "name": "texturecraft",
-    "version": "0.4.0"
+    "version": "0.7.2"
   },
   "capabilities": {
     "tools": {}
   },
-  "tool_count": 22,
+  "tool_count": 23,
   "annotated_count": 0,
-  "schema_bytes": 13493,
+  "schema_bytes": 15882,
   "tools": [
+    {
+      "name": "agent_folders",
+      "required": [],
+      "properties": [],
+      "annotations": null
+    },
     {
       "name": "bake",
       "required": [],
@@ -92,7 +98,8 @@
       ],
       "properties": [
         "format",
-        "path"
+        "path",
+        "recomputeNormals"
       ],
       "annotations": null
     },
@@ -184,10 +191,15 @@
         "dir"
       ],
       "properties": [
+        "bitDepth",
+        "dilation",
         "dir",
+        "dithering",
         "format",
+        "maps",
         "padding",
         "preset",
+        "shaderParameters",
         "size",
         "ts"
       ],

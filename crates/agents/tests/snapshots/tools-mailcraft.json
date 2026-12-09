@@ -1,0 +1,287 @@
+{
+  "app": "mailcraft",
+  "label": "MailCraft",
+  "server_info": {
+    "name": "mailcraft",
+    "title": "MailCraft",
+    "version": "0.17.0",
+    "websiteUrl": "https://github.com/UCSLabs/mailcraft"
+  },
+  "capabilities": {
+    "resources": {},
+    "tools": {}
+  },
+  "tool_count": 20,
+  "annotated_count": 20,
+  "schema_bytes": 9973,
+  "tools": [
+    {
+      "name": "list_commands",
+      "required": [],
+      "properties": [
+        "query"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List commands"
+      }
+    },
+    {
+      "name": "execute",
+      "required": [
+        "command"
+      ],
+      "properties": [
+        "command",
+        "params"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Run a command"
+      }
+    },
+    {
+      "name": "batch",
+      "required": [
+        "commands"
+      ],
+      "properties": [
+        "commands",
+        "keepGoing"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Run several commands"
+      }
+    },
+    {
+      "name": "open_mailbox",
+      "required": [],
+      "properties": [
+        "path",
+        "sample"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Open mailbox"
+      }
+    },
+    {
+      "name": "save_mailbox",
+      "required": [],
+      "properties": [
+        "path"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Save mailbox"
+      }
+    },
+    {
+      "name": "import_file",
+      "required": [
+        "path"
+      ],
+      "properties": [
+        "folder",
+        "path"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Import"
+      }
+    },
+    {
+      "name": "inspect_mailbox",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Inspect mailbox"
+      }
+    },
+    {
+      "name": "list_folders",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List folders"
+      }
+    },
+    {
+      "name": "list_messages",
+      "required": [],
+      "properties": [
+        "account",
+        "folder",
+        "limit",
+        "query"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List messages"
+      }
+    },
+    {
+      "name": "read_message",
+      "required": [
+        "id"
+      ],
+      "properties": [
+        "id"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Read message"
+      }
+    },
+    {
+      "name": "send_message",
+      "required": [
+        "body",
+        "subject",
+        "to"
+      ],
+      "properties": [
+        "bcc",
+        "body",
+        "cc",
+        "confirmed",
+        "moveToBcc",
+        "subject",
+        "to"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Send a message"
+      }
+    },
+    {
+      "name": "list_events",
+      "required": [],
+      "properties": [
+        "calendars",
+        "from",
+        "to"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List events"
+      }
+    },
+    {
+      "name": "list_contacts",
+      "required": [],
+      "properties": [
+        "account",
+        "query"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List contacts"
+      }
+    },
+    {
+      "name": "list_tasks",
+      "required": [],
+      "properties": [
+        "account",
+        "filter"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List tasks"
+      }
+    },
+    {
+      "name": "status",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "MailCraft status"
+      }
+    },
+    {
+      "name": "parity",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Feature parity"
+      }
+    },
+    {
+      "name": "screenshot",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Screenshot app"
+      }
+    },
+    {
+      "name": "click",
+      "required": [],
+      "properties": [
+        "cmd",
+        "count",
+        "id",
+        "kind",
+        "shift",
+        "x",
+        "y"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Click"
+      }
+    },
+    {
+      "name": "key",
+      "required": [
+        "key"
+      ],
+      "properties": [
+        "alt",
+        "cmd",
+        "key",
+        "shift"
+      ],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Press key"
+      }
+    },
+    {
+      "name": "ui_inspect",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Inspect UI"
+      }
+    }
+  ]
+}

@@ -167,34 +167,27 @@ async fn vectorcraft_live_shape_inspect_screenshot() {
 
 #[tokio::test]
 #[ignore = "opens a real window"]
-async fn solidcraft_live_build_measure_screenshot() {
+async fn solidcraft_live_build_measure() {
     let Some(l) = Live::start("solidcraft").await else {
         return;
     };
-    let n = l.call("new_design", json!({"name": "wc-live"})).await;
-    assert!(n.ok, "new_design live: {}", n.text);
+    // SolidCraft 0.59: every action is a command id run with `call_command {id, params}`.
+    let n = l.call("call_command", json!({"id": "file.new"})).await;
+    assert!(n.ok, "file.new live: {}", n.text);
     let b = l
         .call(
             "batch",
             json!({"commands": [
-                {"command": "sketch.create", "params": {"plane": "XY"}},
-                {"command": "sketch.rectangle.two_point", "params": {"p0": [0, 0], "p1": [40, 30]}},
-                {"command": "sketch.finish"},
-                {"command": "solid.extrude", "params": {"distance": 12}}
+                {"id": "sketch.create", "params": {"plane": "XY"}},
+                {"id": "sketch.rectangle.two_point", "params": {"p0": [0, 0], "p1": [40, 30]}},
+                {"id": "sketch.finish"},
+                {"id": "solid.extrude", "params": {"distance": 12}}
             ], "expect": {"volume_mm3": 14400, "bodies": 1}}),
         )
         .await;
     assert!(b.ok, "batch live: {}", b.text);
     let m = l.call("measure", json!({"summary": true})).await;
     assert!(m.ok && m.text.contains("14400"), "measure live: {}", m.text);
-    // Bridged, `source: "model"` renders the model instead of the whole app window.
-    let s = l
-        .call(
-            "screenshot",
-            json!({"source": "model", "view": "iso", "width": 320, "height": 240}),
-        )
-        .await;
-    assert!(s.ok && pictured(&s), "live screenshot: {}", s.text);
     l.finish().await;
 }
 

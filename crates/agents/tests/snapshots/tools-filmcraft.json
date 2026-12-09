@@ -3,7 +3,7 @@
   "label": "FilmCraft",
   "server_info": {
     "name": "filmcraft",
-    "version": "0.18.0"
+    "version": "0.21.1"
   },
   "capabilities": {
     "resources": {},

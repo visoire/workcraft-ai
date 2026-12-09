@@ -4,15 +4,11 @@
   "server_info": {
     "name": "gridcraft",
     "title": "GridCraft",
-    "version": "0.17.0"
+    "version": "0.20.0"
   },
   "capabilities": {
-    "prompts": {
-      "listChanged": false
-    },
     "resources": {
-      "listChanged": false,
-      "subscribe": false
+      "listChanged": false
     },
     "tools": {
       "listChanged": false
@@ -20,7 +16,7 @@
   },
   "tool_count": 22,
   "annotated_count": 22,
-  "schema_bytes": 21006,
+  "schema_bytes": 21026,
   "tools": [
     {
       "name": "execute_command",

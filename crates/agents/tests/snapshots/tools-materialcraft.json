@@ -3,15 +3,21 @@
   "label": "MaterialCraft",
   "server_info": {
     "name": "materialcraft",
-    "version": "0.2.0"
+    "version": "0.5.0"
   },
   "capabilities": {
     "tools": {}
   },
-  "tool_count": 20,
+  "tool_count": 21,
   "annotated_count": 0,
-  "schema_bytes": 11649,
+  "schema_bytes": 13597,
   "tools": [
+    {
+      "name": "agent_folders",
+      "required": [],
+      "properties": [],
+      "annotations": null
+    },
     {
       "name": "bitmap_import",
       "required": [
@@ -78,9 +84,7 @@
       ],
       "properties": [
         "graph",
-        "path",
-        "size",
-        "values"
+        "path"
       ],
       "annotations": null
     },
@@ -131,12 +135,20 @@
         "dir"
       ],
       "properties": [
+        "colorSpaces",
         "depth",
         "dir",
+        "displacementScale",
         "format",
         "graph",
+        "inputs",
+        "normalFormat",
+        "outputs",
         "pattern",
-        "size"
+        "preset",
+        "profile",
+        "size",
+        "values"
       ],
       "annotations": null
     },

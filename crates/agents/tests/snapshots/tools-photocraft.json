@@ -3,16 +3,28 @@
   "label": "PhotoCraft",
   "server_info": {
     "name": "photocraft",
-    "version": "0.21.0"
+    "version": "0.24.4"
   },
   "capabilities": {
     "resources": {},
     "tools": {}
   },
-  "tool_count": 26,
-  "annotated_count": 26,
-  "schema_bytes": 30889,
+  "tool_count": 21,
+  "annotated_count": 21,
+  "schema_bytes": 26177,
   "tools": [
+    {
+      "name": "agent_folders",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "title": "Agent folders",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
     {
       "name": "command_batch",
       "required": [
@@ -34,8 +46,10 @@
       "name": "command_list",
       "required": [],
       "properties": [
+        "compact",
         "enabled_only",
-        "filter"
+        "filter",
+        "id"
       ],
       "annotations": {
         "title": "Command list",
@@ -57,23 +71,6 @@
       ],
       "annotations": {
         "title": "Command run",
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "control_call",
-      "required": [
-        "method"
-      ],
-      "properties": [
-        "method",
-        "params"
-      ],
-      "annotations": {
-        "title": "Control call",
         "readOnlyHint": false,
         "destructiveHint": true,
         "idempotentHint": false,
@@ -103,8 +100,10 @@
         "dpxBits",
         "format",
         "index",
+        "maximizeCompatibility",
         "path",
         "pcraftFullComposite",
+        "pdfSpotPlates",
         "quality",
         "tgaBits",
         "tiffCompression",
@@ -128,6 +127,7 @@
       "properties": [
         "data_sets",
         "dir",
+        "extension",
         "format",
         "index",
         "naming"
@@ -149,6 +149,7 @@
         "dir",
         "format",
         "index",
+        "maximizeCompatibility",
         "prefix",
         "quality",
         "visible_only"
@@ -292,8 +293,10 @@
         "dpxBits",
         "format",
         "index",
+        "maximizeCompatibility",
         "path",
         "pcraftFullComposite",
+        "pdfSpotPlates",
         "quality",
         "tgaBits",
         "tiffCompression",
@@ -375,82 +378,6 @@
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "ui_inspect",
-      "required": [],
-      "properties": [],
-      "annotations": {
-        "title": "Ui inspect",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "ui_menu_invoke",
-      "required": [
-        "id"
-      ],
-      "properties": [
-        "id"
-      ],
-      "annotations": {
-        "title": "Ui menu invoke",
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "ui_pointer",
-      "required": [
-        "events"
-      ],
-      "properties": [
-        "button",
-        "events",
-        "modifiers"
-      ],
-      "annotations": {
-        "title": "Ui pointer",
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": false,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "ui_screenshot",
-      "required": [],
-      "properties": [
-        "max_side"
-      ],
-      "annotations": {
-        "title": "Ui screenshot",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "ui_set",
-      "required": [
-        "fields"
-      ],
-      "properties": [
-        "fields"
-      ],
-      "annotations": {
-        "title": "Ui set",
-        "readOnlyHint": false,
-        "destructiveHint": true,
-        "idempotentHint": false,
         "openWorldHint": false
       }
     }

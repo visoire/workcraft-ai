@@ -4,7 +4,7 @@
   "server_info": {
     "name": "figcraft",
     "title": "FigCraft",
-    "version": "0.16.0"
+    "version": "0.20.0"
   },
   "capabilities": {
     "prompts": {
@@ -18,14 +18,15 @@
       "listChanged": false
     }
   },
-  "tool_count": 19,
-  "annotated_count": 19,
-  "schema_bytes": 30685,
+  "tool_count": 25,
+  "annotated_count": 25,
+  "schema_bytes": 46698,
   "tools": [
     {
       "name": "list_commands",
       "required": [],
       "properties": [
+        "brief",
         "filter"
       ],
       "annotations": {
@@ -76,11 +77,14 @@
         "type"
       ],
       "properties": [
+        "children",
         "closed",
         "document",
+        "fields",
         "height",
         "index",
         "name",
+        "outline",
         "parent",
         "path",
         "points",
@@ -106,7 +110,9 @@
       ],
       "properties": [
         "document",
+        "fields",
         "ids",
+        "outline",
         "props"
       ],
       "annotations": {
@@ -156,6 +162,92 @@
       }
     },
     {
+      "name": "design_context",
+      "required": [],
+      "properties": [
+        "depth",
+        "document",
+        "ids",
+        "maxBytes",
+        "maxNodes",
+        "scope"
+      ],
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Design context"
+      }
+    },
+    {
+      "name": "export_assets",
+      "required": [],
+      "properties": [
+        "dir",
+        "document",
+        "dryRun",
+        "ids"
+      ],
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Export assets"
+      }
+    },
+    {
+      "name": "compare_design",
+      "required": [
+        "image"
+      ],
+      "properties": [
+        "density",
+        "document",
+        "id",
+        "image",
+        "tolerance"
+      ],
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Compare with the design"
+      }
+    },
+    {
+      "name": "component_mappings",
+      "required": [],
+      "properties": [
+        "document",
+        "ids",
+        "root",
+        "unmapped"
+      ],
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Component mappings"
+      }
+    },
+    {
+      "name": "sync_mappings",
+      "required": [
+        "direction"
+      ],
+      "properties": [
+        "direction",
+        "document",
+        "path"
+      ],
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Sync mappings with a repository"
+      }
+    },
+    {
       "name": "select",
       "required": [
         "ids"
@@ -178,6 +270,7 @@
         "bleed",
         "bleedMarks",
         "cmyk",
+        "colorProfile",
         "contentsOnly",
         "cropMarks",
         "document",
@@ -185,6 +278,7 @@
         "ids",
         "includeBoundingBox",
         "path",
+        "quality",
         "scale",
         "size",
         "svgIdAttribute",
@@ -195,7 +289,7 @@
       "annotations": {
         "destructiveHint": false,
         "openWorldHint": false,
-        "readOnlyHint": true,
+        "readOnlyHint": false,
         "title": "Export"
       }
     },
@@ -360,6 +454,17 @@
         "openWorldHint": false,
         "readOnlyHint": true,
         "title": "Wait for changes"
+      }
+    },
+    {
+      "name": "agent_folders",
+      "required": [],
+      "properties": [],
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Agent folders"
       }
     }
   ]
